@@ -1,0 +1,54 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Sora:wght@400;600;700;800&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Inter", sans-serif;
+  scroll-behavior: smooth;
+  color-scheme: dark;
+}
+
+.hash-span {
+  margin-top: -100px;
+  padding-bottom: 100px;
+  display: block;
+}
+
+.black-gradient {
+  background: #000000; /* fallback for old browsers */
+  background: -webkit-linear-gradient(
+    to right,
+    #434343,
+    #000000
+  ); /* Chrome 10-25, Safari 5.1-6 */
+  background: linear-gradient(
+    to right,
+    #434343,
+    #000000
+  ); /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
+}
+
+.accent-gradient {
+  background: #14b8a6;
+  background: linear-gradient(-90deg, #14b8a6 0%, rgba(19, 24, 38, 0) 100%);
+  background: -webkit-linear-gradient(
+    -90deg,
+    #14b8a6 0%,
+    rgba(19, 24, 38, 0) 100%
+  );
+}
+
+.mesh-gradient {
+  background-image: radial-gradient(
+      at 20% 20%,
+      rgba(20, 184, 166, 0.25) 0px,
+      transparent 50%
+    ),
+    radial-gradient(at 80% 0%, rgba(76, 111, 255, 0.12) 0px, transparent 50%),
+    radial-gradient(at 50% 90%, rgba(20, 184, 166, 0.1) 0px, transparent 50%);
+}
