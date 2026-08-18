@@ -12,7 +12,11 @@ const CaseStudyCard = ({ index, project, onSelect }) => {
   const Icon = project.icon;
 
   return (
-    <motion.div variants={fadeIn("up", "spring", index * 0.3, 0.75)}>
+    <motion.div
+      initial='hidden'
+      animate='show'
+      variants={fadeIn("up", "spring", (index % 4) * 0.15, 0.75)}
+    >
       <Tilt
         tiltMaxAngleX={6}
         tiltMaxAngleY={6}
@@ -57,8 +61,19 @@ const CaseStudyCard = ({ index, project, onSelect }) => {
   );
 };
 
+const categories = [
+  "All",
+  ...new Set(caseStudies.map((project) => project.category)),
+];
+
 const Works = () => {
   const [selectedProject, setSelectedProject] = useState(null);
+  const [activeCategory, setActiveCategory] = useState("All");
+
+  const filteredProjects =
+    activeCategory === "All"
+      ? caseStudies
+      : caseStudies.filter((project) => project.category === activeCategory);
 
   return (
     <>
@@ -77,8 +92,28 @@ const Works = () => {
         </motion.p>
       </div>
 
-      <div className='mt-20 flex flex-wrap gap-7'>
-        {caseStudies.map((project, index) => (
+      <motion.div
+        variants={fadeIn("", "", 0.1, 1)}
+        className='mt-10 flex flex-wrap gap-3'
+      >
+        {categories.map((category) => (
+          <button
+            key={category}
+            type='button'
+            onClick={() => setActiveCategory(category)}
+            className={`text-[14px] px-4 py-2 rounded-full font-medium transition-colors ${
+              activeCategory === category
+                ? "bg-accent text-primary"
+                : "bg-black-200 text-secondary hover:text-white"
+            }`}
+          >
+            {category}
+          </button>
+        ))}
+      </motion.div>
+
+      <div className='mt-10 flex flex-wrap gap-7'>
+        {filteredProjects.map((project, index) => (
           <CaseStudyCard
             key={project.id}
             index={index}

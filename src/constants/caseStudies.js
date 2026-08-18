@@ -6,6 +6,7 @@ import { LineChart, Workflow } from "lucide-react";
 export const caseStudies = [
   {
     id: 1,
+    category: "Fintech",
     industry: "Fintech / Trading",
     icon: LineChart,
     summary:
@@ -20,6 +21,7 @@ export const caseStudies = [
   },
   {
     id: 2,
+    category: "Enterprise",
     industry: "Enterprise / ERP Integration",
     icon: Workflow,
     summary:
