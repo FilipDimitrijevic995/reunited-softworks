@@ -7,4 +7,5 @@ export { industries } from "./industries";
 export { caseStudies } from "./caseStudies";
 export { process } from "./process";
 export { team } from "./team";
+export { contactGuarantees } from "./guarantees";
 export { testimonials } from "./testimonials";

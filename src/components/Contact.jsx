@@ -1,15 +1,13 @@
-import { useRef, useState } from "react";
+import { useState } from "react";
 import { motion } from "framer-motion";
-import emailjs from "@emailjs/browser";
 import { Mail, Linkedin, Users, MapPin } from "lucide-react";
 
 import { styles } from "../styles";
 import { SectionWrapper } from "../hoc";
 import { slideIn } from "../utils/motion";
-import { brand, team } from "../constants";
+import { brand, team, contactGuarantees } from "../constants";
 
 const Contact = () => {
-  const formRef = useRef();
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -23,32 +21,25 @@ const Contact = () => {
     setForm((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     setStatus("sending");
 
-    emailjs
-      .send(
-        import.meta.env.VITE_APP_EMAILJS_SERVICE_ID,
-        import.meta.env.VITE_APP_EMAILJS_TEMPLATE_ID,
-        {
-          from_name: form.name,
-          to_name: brand.name,
-          from_email: form.email,
-          message: form.message,
-        },
-        import.meta.env.VITE_APP_EMAILJS_PUBLIC_KEY
-      )
-      .then(
-        () => {
-          setStatus("success");
-          setForm({ name: "", email: "", message: "" });
-        },
-        (error) => {
-          console.error(error);
-          setStatus("error");
-        }
-      );
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(form),
+      });
+
+      if (!response.ok) throw new Error("Request failed");
+
+      setStatus("success");
+      setForm({ name: "", email: "", message: "" });
+    } catch (error) {
+      console.error(error);
+      setStatus("error");
+    }
   };
 
   return (
@@ -60,11 +51,7 @@ const Contact = () => {
         <p className={styles.sectionSubText}>Get in touch</p>
         <h3 className={styles.sectionHeadText}>Contact.</h3>
 
-        <form
-          ref={formRef}
-          onSubmit={handleSubmit}
-          className='mt-12 flex flex-col gap-8'
-        >
+        <form onSubmit={handleSubmit} className='mt-12 flex flex-col gap-8'>
           <label className='flex flex-col'>
             <span className='text-white font-medium mb-4'>Your Name</span>
             <input
@@ -133,6 +120,24 @@ const Contact = () => {
             {brand.availabilityNote}
           </div>
         )}
+
+        <div className='bg-tertiary rounded-2xl p-6 flex flex-col gap-5'>
+          {contactGuarantees.map((item) => (
+            <div key={item.id} className='flex items-start gap-3'>
+              <div className='w-9 h-9 rounded-full bg-black-200 flex items-center justify-center shrink-0'>
+                <item.icon className='w-4 h-4 text-accent' />
+              </div>
+              <div>
+                <p className='text-white font-semibold text-[15px]'>
+                  {item.title}
+                </p>
+                <p className='text-secondary text-[13px] leading-relaxed mt-0.5'>
+                  {item.description}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
 
         {team.pms.map((pm) => (
           <div
