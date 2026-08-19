@@ -3,6 +3,8 @@ import { createPortal } from "react-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import { X, ShieldCheck } from "lucide-react";
 
+import { getCaseStudyTitle } from "../utils/text";
+
 const CaseStudyModal = ({ project, onClose }) => {
   useEffect(() => {
     if (!project) return;
@@ -41,9 +43,19 @@ const CaseStudyModal = ({ project, onClose }) => {
             aria-label={project.industry}
             className='bg-tertiary rounded-2xl max-w-lg w-full max-h-[85vh] overflow-y-auto'
           >
-            <div className='relative w-full h-[200px] rounded-t-2xl accent-gradient bg-black-200 flex items-center justify-center'>
-              {project.icon && (
-                <project.icon className='w-16 h-16 text-white/90' />
+            <div className='relative w-full h-[200px] rounded-t-2xl overflow-hidden bg-black-200 flex items-center justify-center'>
+              {project.image ? (
+                <img
+                  src={project.image}
+                  alt={project.industry}
+                  className='absolute inset-0 w-full h-full object-cover object-top'
+                />
+              ) : (
+                <div className='absolute inset-0 accent-gradient flex items-center justify-center'>
+                  {project.icon && (
+                    <project.icon className='w-16 h-16 text-white/90' />
+                  )}
+                </div>
               )}
               <button
                 type='button'
@@ -57,7 +69,7 @@ const CaseStudyModal = ({ project, onClose }) => {
 
             <div className='p-8'>
               <h3 className='text-white font-heading font-bold text-[24px]'>
-                {project.industry}
+                {getCaseStudyTitle(project.industry)}
               </h3>
 
               <p className='mt-5 text-secondary text-[13px] uppercase tracking-wide font-semibold'>

@@ -7,6 +7,15 @@ import close from "./close.svg";
 
 import pm1 from "./team/pm1.jpg";
 
+import tradingPlatform from "./case-studies/trading-platform.png";
+import orderAutomation from "./case-studies/order-automation.png";
+import erpIntegration from "./case-studies/erp-integration.png";
+import trainingPlatform from "./case-studies/training-platform.png";
+import administration from "./case-studies/administration.png";
+import metalTradingPlatform from "./case-studies/metal-trading-platform.png";
+import hrPlatform from "./case-studies/hr_platform.png";
+import events from "./case-studies/events.png";
+
 import css from "./tech/css.png";
 import docker from "./tech/docker.png";
 import figma from "./tech/figma.png";
@@ -28,6 +37,14 @@ export {
   menu,
   close,
   pm1,
+  tradingPlatform,
+  orderAutomation,
+  erpIntegration,
+  trainingPlatform,
+  administration,
+  metalTradingPlatform,
+  hrPlatform,
+  events,
   css,
   docker,
   figma,

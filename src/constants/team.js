@@ -7,7 +7,7 @@ export const team = {
   pms: [
     {
       id: 1,
-      name: "[PM_1_NAME]",
+      name: "Filip Maksimovic",
       role: "Project Manager",
       bio: "[PM_1_BIO — 2-3 sentences on background and what they lead on the team.]",
       photo: pm1,
@@ -15,7 +15,7 @@ export const team = {
     },
     {
       id: 2,
-      name: "[PM_2_NAME]",
+      name: "Andrea Zlatanovic",
       role: "Project Manager",
       bio: "[PM_2_BIO — 2-3 sentences on background and what they lead on the team.]",
       photo: null,
